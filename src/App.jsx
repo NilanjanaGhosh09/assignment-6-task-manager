@@ -82,27 +82,48 @@ export default function App() {
   // LOGIN FUNCTION
   // =====================================
 
-  function handleLogin(event) {
-    event.preventDefault();
-    setError("");
+  
+function handleLogin(event) {
+  event.preventDefault();
+  setError("");
 
-    if (!loginUsername.trim()) {
-      setError("Username is required.");
-      return;
-    }
+  if (!loginUsername.trim()) {
+    setError("Username is required.");
+    return;
+  }
 
-    if (!password) {
-      setError("Password is required.");
-      return;
-    }
+  if (!password.trim()) {
+    setError("Password is required.");
+    return;
+  }
 
-    if (
-      loginUsername.trim() !== USERNAME ||
-      password !== PASSWORD
-    ) {
-      setError("Incorrect username or password.");
-      return;
-    }
+  if (
+    loginUsername.trim() !== USERNAME ||
+    password !== PASSWORD
+  ) {
+    setError("Incorrect username or password.");
+    return;
+  }
+
+  const simulatedToken = "jwt-demo-" + Date.now();
+
+  localStorage.removeItem("assignment7-token");
+  localStorage.removeItem("assignment7-user");
+  sessionStorage.removeItem("assignment7-token");
+  sessionStorage.removeItem("assignment7-user");
+
+  const storage = remember ? localStorage : sessionStorage;
+
+  storage.setItem("assignment7-token", simulatedToken);
+  storage.setItem("assignment7-user", loginUsername.trim());
+
+  setToken(simulatedToken);
+  setUsername(loginUsername.trim());
+  setLoginUsername("");
+  setPassword("");
+  setError("");
+}
+
 
     // Simulated JWT token
     const simulatedToken = "jwt-demo-" + Date.now();
