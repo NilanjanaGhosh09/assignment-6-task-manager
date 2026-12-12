@@ -122,6 +122,7 @@ function handleLogin(event) {
   setLoginUsername("");
   setPassword("");
   setError("");
+}
   // =====================================
   // LOGOUT FUNCTION
   // =====================================
