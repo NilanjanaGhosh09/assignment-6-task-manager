@@ -122,34 +122,6 @@ function handleLogin(event) {
   setLoginUsername("");
   setPassword("");
   setError("");
-}
-
-
-    // Simulated JWT token
-    const simulatedToken = "jwt-demo-" + Date.now();
-
-    // Clear previous login information
-    localStorage.removeItem("assignment7-token");
-    localStorage.removeItem("assignment7-user");
-    sessionStorage.removeItem("assignment7-token");
-    sessionStorage.removeItem("assignment7-user");
-
-    // Remember Me controls where login is saved
-    const storage = remember
-      ? localStorage
-      : sessionStorage;
-
-    storage.setItem("assignment7-token", simulatedToken);
-    storage.setItem("assignment7-user", loginUsername.trim());
-
-    setToken(simulatedToken);
-    setUsername(loginUsername.trim());
-
-    setLoginUsername("");
-    setPassword("");
-    setError("");
-  }
-
   // =====================================
   // LOGOUT FUNCTION
   // =====================================
